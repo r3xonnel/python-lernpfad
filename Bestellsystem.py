@@ -36,9 +36,9 @@ class Kasse:
             except (ValueError, IndexError):
                 print("Das war keine gültige nummer")
                 continue
-            if antwort.lower() == "Ja":
+            if antwort.lower() == "ja":
                 continue
-            elif antwort.lower() == "Nein":
+            elif antwort.lower() == "nein":
                 print("Ihre Bestellung wird verarbeitet")
                 break
             else:
