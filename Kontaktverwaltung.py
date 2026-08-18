@@ -7,7 +7,7 @@ class Kontakt:
         self.email = email
         self.tnummer = tnummer
     def __str__(self):
-        return(f"Name:{self.name}, E-Mail:{self.email}, Telefonnummer:{self.tnummer}")
+        return(f"Name: {self.name} --- E-Mail: {self.email} --- Telefonnummer: {self.tnummer}")
 
 try:
     with open("kontaktliste.json","r") as datei:
@@ -57,11 +57,25 @@ def kontaktliste_anzeigen():
         kontakt_liste = []
 
     for i, kontakt in enumerate(kontakt_liste):
-        print(f"{i}) Name:{kontakt.name} --- Email: {kontakt.email} --- Telefonnummer: {kontakt.tnummer}")
+        a = Kontakt(kontakt["name"], kontakt["email"], kontakt["tnummer"])
+        print(f"{i+1}) {a}")
 
-#def Menue():
-
+def Menue():
+    while True:
+        print("Herzlich willkommen zum menue")
+        print("1) Kontakt Hinzufügen")
+        print("2) Kontakte anzeigen")
+        print("3) beenden")
+        wahl = input("Welche option wählen sie?")
+        if wahl == "1":
+            kontakt_hinzufuegen()
+        elif wahl == "2":
+            kontaktliste_anzeigen()
+        elif wahl == "3":
+            break
+        else:
+            print("Wählen sie eine der genannten optionen")
 
     
 
-kontakt_hinzufuegen()
+Menue()
