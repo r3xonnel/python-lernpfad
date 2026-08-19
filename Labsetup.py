@@ -1,25 +1,26 @@
 from flask import Flask
 import threading
 
+def server_2():
+    app.run("127.0.0.1", 8080)
+
 app = Flask(__name__)
 
-def starte_server(port):
-    app.run(port=port)
+@app.route("/")
+def home_1():
+    return "hallo von /"
 
 @app.route("/login")
-def login():
-    return "hallo login"
+def home_login():
+    return "hallo von login"
 
 @app.route("/admin")
-def admin():
-    return "hallo admin"
-
-@app.route("/")
-def pfad():
-    return "hallo /"
+def home_admin():
+    return "hallo von admin"
 
 
-t = threading.Thread(target=starte_server, args=(5000,))
+
+t = threading.Thread(target=server_2)
 t.daemon = True
 t.start()
-starte_server(8080)
+app.run("127.0.0.1", 5000)
