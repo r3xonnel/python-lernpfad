@@ -1,7 +1,7 @@
 import hashlib
 import os
 def hash_pw(pw: str) -> str:
-    salt = os.urandom(16) #schütz gegen rainbow hashing da es immer zufällig neue hashes erstellt keiner gleicht dem anderen!
+    salt = os.urandom(16) #schütz gegen rainbow hashing da jeder hash individuell und zufällig ist woduch hacker nicht einfach gehashte passwörter probieren können
     hash = pw.encode()
     salted_hash = salt + hash
     return hashlib.sha256(salted_hash).hexdigest() + salt.hex()
